@@ -1,206 +1,38 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Games | Silver bhai</title>
-<link rel="stylesheet" href="style.css">
+<html>
+	<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="betting_game.js"></script>
+    <link rel="stylesheet" type="text/css" href="betting_game.css">
+    <link href='http://fonts.googleapis.com/css?family=Lato' rel='stylesheet' type='text/css'>
+	</head>
+	<body>
+  	<div class="center">
+      <div class="play">
+        <img src="vegas.png" alt="Vegas" style="width:725px;height:540px">
+      </div>
+      <div class = "controls">
+        <h1> PLACE YOUR BETS </h1>
+        <h2 id ="response"> </h2>
+        <table>
+        <tr>
+          <td> Bet: </td>
+          <td> <input type="text" name="bet" placeholder="Bet" id="bet"></td>
+          <td> Guess: </td>
+          <td><input type="text" name="guess" placeholder="Guess" id="guess"></td>        
+          <td><button> Place Bet</button></td>
+        
+        </tr>
+        </table>
+      	<p> Bank Balance: <span class='money'>100</span></p>
 
-<style>
-.games-page {
-  padding: 45px 7%;
-  background: #fffaf0;
-  min-height: 80vh;
-}
-
-.games-heading {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.games-heading h1 {
-  font-size: 36px;
-  margin-bottom: 12px;
-}
-
-.games-heading p {
-  color: #777;
-}
-
-.games-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.game-card {
-  background: white;
-  border: 1px solid #eee4c5;
-  border-radius: 16px;
-  padding: 28px;
-  text-align: center;
-  transition: .2s;
-}
-
-.game-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px #0000000c;
-  border-color: #e6bb27;
-}
-
-.game-icon {
-  width: 85px;
-  height: 85px;
-  background: #fff3bd;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  font-size: 42px;
-  margin: 0 auto 20px;
-}
-
-.game-card h2 {
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-
-.game-card p {
-  color: #777;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.game-btn {
-  display: inline-block;
-  background: #f2c52b;
-  color: #111;
-  padding: 12px 22px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 20px;
-  border: none;
-  cursor: pointer;
-}
-
-.game-message {
-  margin-top: 12px;
-  font-size: 12px;
-  color: #8a6900;
-}
-
-@media(max-width:750px) {
-  .games-grid {
-    grid-template-columns: repeat(2,1fr);
-    gap: 12px;
-  }
-
-  .game-card {
-    padding: 20px 12px;
-  }
-
-  .games-heading h1 {
-    font-size: 28px;
-  }
-}
-
-@media(max-width:420px) {
-  .games-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<header class="navbar">
-  <div class="logo">QUBIX<span>PLAY</span></div>
-  <a href="dashboard.html" class="login-btn">Dashboard</a>
-</header>
-
-<main class="games-page">
-
-  <div class="games-heading">
-    <h1>Explore Games</h1>
-    <p>Discover free-to-play entertainment at Qubix Play.</p>
-  </div>
-
-  <div class="games-grid">
-
-    <div class="game-card">
-      <div class="game-icon">🏏</div>
-      <h2>Cricket</h2>
-      <p>Explore cricket-themed mini games and challenges.</p>
-      <button class="game-btn" onclick="showMessage('Cricket')">Explore Games</button>
-      <div class="game-message"></div>
-    </div>
-
-    <div class="game-card">
-      <div class="game-icon">⚽</div>
-      <h2>Football</h2>
-      <p>Enjoy football-themed games and challenges.</p>
-      <button class="game-btn" onclick="showMessage('Football')">Explore Games</button>
-      <div class="game-message"></div>
-    </div>
-
-    <div class="game-card">
-      <div class="game-icon">🃏</div>
-      <h2>Card Games</h2>
-      <p>Discover classic card-based entertainment.</p>
-      <button class="game-btn" onclick="showMessage('Card Games')">Explore Games</button>
-      <div class="game-message"></div>
-    </div>
-
-    <div class="game-card">
-      <div class="game-icon">🎮</div>
-      <h2>Arcade</h2>
-      <p>Try fun arcade-style mini games.</p>
-      <button class="game-btn" onclick="showMessage('Arcade')">Explore Games</button>
-      <div class="game-message"></div>
-    </div>
-
-    <div class="game-card">
-      <div class="game-icon">🧩</div>
-      <h2>Puzzles</h2>
-      <p>Challenge yourself with puzzles and brain games.</p>
-      <button class="game-btn" onclick="showMessage('Puzzles')">Explore Games</button>
-      <div class="game-message"></div>
-    </div>
-
-    <div class="game-card">
-      <div class="game-icon">🏆</div>
-      <h2>Challenges</h2>
-      <p>Take on skill-based challenges for fun.</p>
-      <button class="game-btn" onclick="showMessage('Challenges')">Explore Games</button>
-      <div class="game-message"></div>
-    </div>
-
-  </div>
-
-</main>
-
-<footer>
-  <div class="logo">SILVER<span>BHAI</span></div>
-  <p>play and win big entertainment platform.</p>
-  <p>© 2026 Silver bhai. All rights reserved.</p>
-</footer>
-
-<script>
-function showMessage(name) {
-  const cards = document.querySelectorAll(".game-card");
-
-  cards.forEach(card => {
-    const heading = card.querySelector("h2");
-
-    if (heading.textContent === name) {
-      card.querySelector(".game-message").textContent =
-        "More games in this category are coming soon!";
-    }
-  });
-}
-</script>
-
-</body>
+        <h2> HOW TO PLAY </h2>
+        <ul>
+          <li>You start off with 100 dollars, when it runs out, the game is over.</li>
+          <li>The game will randomly select a number between one and ten, try and predict the outcome.</li>
+          <li>If you choose right, you <em>double<em> your money!</li>
+      </div>
+    </div>  
+  </body>
 </html>
