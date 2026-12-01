@@ -1,0 +1,277 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #171717;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  border-bottom: 1px solid #eeeeee;
+  background: white;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #e5b900;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-btn {
+  text-decoration: none;
+  background: #f5ce35;
+  color: #111;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 490px;
+  padding: 75px 8%;
+  background: linear-gradient(110deg, #fffdf5, #fff5c9);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.tag {
+  color: #a17e00;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 68px);
+  line-height: 1.08;
+  margin: 22px 0;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #d8aa00;
+}
+
+.hero p {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #f2c52b;
+  color: #111;
+  padding: 16px 28px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.hero-card {
+  width: 310px;
+  min-height: 300px;
+  background: #ffffff;
+  border: 1px solid #f1e2a5;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 15px 45px #b99a2720;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.game-symbol {
+  width: 70px;
+  height: 70px;
+  background: #fff0a6;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  color: #bd9400;
+  margin-bottom: 25px;
+}
+
+.hero-card h2 {
+  font-size: 27px;
+  line-height: 1.3;
+}
+
+.hero-card p {
+  margin-top: 12px;
+}
+
+.yellow-line {
+  width: 55px;
+  height: 5px;
+  background: #edc328;
+  border-radius: 5px;
+}
+
+.categories {
+  padding: 75px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading span {
+  color: #b18b00;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  margin-top: 10px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  padding: 30px 20px;
+  border: 1px solid #eeeeee;
+  border-radius: 15px;
+  text-align: center;
+  text-decoration: none;
+  color: #171717;
+  transition: 0.2s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  border-color: #e9bf26;
+  box-shadow: 0 10px 30px #0000000c;
+}
+
+.category-icon {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.category-card h3 {
+  margin-bottom: 10px;
+}
+
+.category-card p {
+  font-size: 13px;
+  color: #777;
+}
+
+.features {
+  background: #fff9e5;
+  padding: 65px 8%;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 30px;
+  margin-bottom: 35px;
+}
+
+.feature-grid {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.feature-grid div {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 45px 8%;
+  text-align: center;
+  border-top: 1px solid #eee;
+}
+
+footer p {
+  margin-top: 12px;
+  color: #777;
+  font-size: 13px;
+}
+
+footer .disclaimer {
+  font-size: 12px;
+}
+
+@media (max-width: 750px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 55px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-card {
+    width: 100%;
+  }
+
+  .categories {
+    padding: 55px 6%;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .category-card {
+    padding: 25px 10px;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+}
