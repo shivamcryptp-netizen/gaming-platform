@@ -1,38 +1,939 @@
 
-<html>
-	<head>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
-    <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
-    <script type="text/javascript" src="betting_game.js"></script>
-    <link rel="stylesheet" type="text/css" href="betting_game.css">
-    <link href='http://fonts.googleapis.com/css?family=Lato' rel='stylesheet' type='text/css'>
-	</head>
-	<body>
-  	<div class="center">
-      <div class="play">
-        <img src="vegas.png" alt="Vegas" style="width:725px;height:540px">
-      </div>
-      <div class = "controls">
-        <h1> PLACE YOUR BETS </h1>
-        <h2 id ="response"> </h2>
-        <table>
-        <tr>
-          <td> Bet: </td>
-          <td> <input type="text" name="bet" placeholder="Bet" id="bet"></td>
-          <td> Guess: </td>
-          <td><input type="text" name="guess" placeholder="Guess" id="guess"></td>        
-          <td><button> Place Bet</button></td>
-        
-        </tr>
-        </table>
-      	<p> Bank Balance: <span class='money'>100</span></p>
 
-        <h2> HOW TO PLAY </h2>
-        <ul>
-          <li>You start off with 100 dollars, when it runs out, the game is over.</li>
-          <li>The game will randomly select a number between one and ten, try and predict the outcome.</li>
-          <li>If you choose right, you <em>double<em> your money!</li>
-      </div>
-    </div>  
-  </body>
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Silver Bhai | Games</title>
+
+<style>
+
+:root {
+
+ --bg:#080e19;--panel:#111c2d;--panel2:#19283c;
+
+ --gold:#e9bd62;--gold2:#ffdf91;--muted:#9baac0;
+
+ --white:#f7f8fc;--green:#20c98b;--red:#ed4b5c;
+
+}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+
+button{font:inherit;cursor:pointer}
+
+.navbar{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#0e1727;border-bottom:1px solid #29364a;position:sticky;top:0;z-index:5}
+
+.logo{font-weight:900;font-size:23px;letter-spacing:1px;color:var(--gold)}
+
+.logo span{color:white}
+
+.nav-link{color:#e7eaf1;text-decoration:none;background:#26364e;padding:10px 17px;border-radius:8px;font-size:13px}
+
+main{max-width:1200px;margin:auto;padding:30px 5% 55px}
+
+.hero{padding:28px;border-radius:15px;border:1px solid #5b4a2d;background:linear-gradient(110deg,#17263d,#26354b 65%,#4a3823);margin-bottom:30px}
+
+.hero h1{margin:0 0 9px;font-size:29px}
+
+.hero p{margin:0;color:#c1cada;line-height:1.5}
+
+.balance{margin-top:18px;display:inline-flex;gap:9px;align-items:center;background:#0b1423;border:1px solid #75603a;padding:10px 15px;border-radius:9px;font-size:13px}
+
+.balance strong{color:var(--gold);font-size:17px}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 16px}
+
+.section-title h2{margin:0;font-size:20px}
+
+.section-title span{font-size:11px;color:var(--muted);letter-spacing:1px}
+
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+
+.game-card{background:var(--panel);border:1px solid #2b3a50;border-radius:14px;overflow:hidden;transition:.2s;cursor:pointer}
+
+.game-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 30px #0005}
+
+.art{height:205px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+
+.art.aviator{background:radial-gradient(circle at 50% 48%,#542a35,#171c2b 68%,#101624)}
+
+.art.dragon{background:radial-gradient(circle at 50% 45%,#214e77,#101a2b 75%)}
+
+.art.andar{background:radial-gradient(circle at 50% 45%,#286044,#101d1b 75%)}
+
+.art svg{width:100%;height:100%;position:absolute;inset:0}
+
+.art-name{position:absolute;bottom:13px;left:0;right:0;text-align:center;font-weight:900;letter-spacing:3px;font-size:19px;text-shadow:0 2px 8px #000}
+
+.game-info{padding:17px}
+
+.game-info h3{font-size:18px;margin:0 0 7px}
+
+.game-info p{font-size:12px;color:var(--muted);margin:0 0 15px}
+
+.play-btn{width:100%;padding:12px;border:0;border-radius:7px;background:linear-gradient(90deg,#c38e31,#f5d782);color:#17130b;font-weight:900}
+
+.notice{border:1px solid #344158;background:#111b2b;color:#aab8ca;padding:14px;border-radius:9px;font-size:12px;line-height:1.6;margin-top:25px}
+
+footer{text-align:center;color:#8390a4;padding:22px;border-top:1px solid #1e2b3e;font-size:12px}
+
+footer .logo{font-size:18px;margin-bottom:8px}
+
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#030711ed;overflow-y:auto;padding:18px}
+
+.modal.open{display:block}
+
+.window{max-width:900px;margin:15px auto;background:#0d1727;border:1px solid #394a62;border-radius:15px;overflow:hidden;box-shadow:0 20px 80px #000a}
+
+.game-header{height:60px;padding:0 18px;background:#17253a;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #34435a}
+
+.game-header h2{font-size:17px;margin:0}
+
+.close{background:#33445d;border:0;color:white;padding:9px 13px;border-radius:7px}
+
+.game-content{padding:20px}
+
+.stage{min-height:290px;border:1px solid #35445b;border-radius:12px;background:radial-gradient(ellipse at center,#1b2d43,#0a1220 75%);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;overflow:hidden;position:relative}
+
+.stage-label{font-size:12px;color:#b7c5d8;letter-spacing:2px}
+
+.multiplier{font-size:60px;font-weight:900;color:var(--gold);text-shadow:0 0 25px #e9bd6250;margin:10px}
+
+.plane{font-size:72px;transition:transform .1s}
+
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+
+.control-panel{background:#172438;border:1px solid #34455e;padding:16px;border-radius:10px}
+
+.control-panel label{font-size:12px;color:#aebbd0;display:block;margin-bottom:8px}
+
+input{width:100%;padding:12px;border-radius:7px;border:1px solid #53617a;background:#0b1422;color:white;font-size:16px}
+
+.action{width:100%;border:0;border-radius:7px;padding:13px;margin-top:10px;background:linear-gradient(90deg,#c18c31,#f5d47e);color:#17130b;font-weight:900}
+
+.action.green{background:var(--green);color:#062016}
+
+.action:disabled{opacity:.4;cursor:not-allowed}
+
+.result{margin-top:14px;background:#1a2a40;border:1px solid #35455d;padding:13px;border-radius:8px;text-align:center;color:#f1d58d;font-size:13px;min-height:43px}
+
+.note{font-size:11px;color:#8798ae;line-height:1.5;margin-top:12px}
+
+.cards{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:20px 0}
+
+.playing-card{height:145px;width:100px;background:#f7f1e5;color:#172033;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:49px;font-weight:bold;box-shadow:0 7px 20px #0008}
+
+.playing-card.red{color:#c52d40}
+
+.card-label{font-size:12px;letter-spacing:2px;color:var(--gold);margin-bottom:8px}
+
+.choice-row{display:flex;gap:10px;margin-top:15px}
+
+.choice{flex:1;padding:13px 7px;border-radius:8px;border:1px solid #53647c;background:#25364d;color:white;font-weight:bold}
+
+.choice.selected{border:2px solid var(--gold);background:#4b3a20;color:var(--gold2)}
+
+.history{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:13px}
+
+.history span{font-size:11px;background:#26384f;padding:7px 10px;border-radius:6px}
+
+.table-felt{background:radial-gradient(ellipse,#26704c,#10402e 70%,#0b281f);border:5px solid #8d682f;border-radius:45%;width:100%;min-height:230px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;box-shadow:inset 0 0 30px #0008}
+
+.table-felt .cards{margin:10px}
+
+.table-felt .playing-card{width:62px;height:90px;font-size:30px}
+
+@media(max-width:720px){
+
+ .games{grid-template-columns:repeat(2,1fr);gap:12px}
+
+ .art{height:155px}.game-info{padding:12px}
+
+ .game-info h3{font-size:15px}.hero h1{font-size:24px}
+
+ main{padding:20px 4% 40px}
+
+}
+
+@media(max-width:440px){
+
+ .games{grid-template-columns:1fr}
+
+ .art{height:190px}
+
+ .controls{grid-template-columns:1fr}
+
+ .modal{padding:6px}.window{margin:5px auto}
+
+ .game-content{padding:12px}
+
+ .stage{min-height:245px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+ <div class="logo">SILVER <span>BHAI</span></div>
+
+ <a class="nav-link" href="dashboard.html">Dashboard</a>
+
+</header>
+
+<main>
+
+ <section class="hero">
+
+  <h1>Casino Games</h1>
+
+  <p>Welcome to the Silver Bhai games room. Choose a game and enjoy a practice round.</p>
+
+  <div class="balance">PRACTICE BALANCE <strong id="balance">10,000</strong> SB</div>
+
+ </section>
+
+ <div class="section-title">
+
+  <h2>Featured Games</h2>
+
+  <span>3 GAMES</span>
+
+ </div>
+
+ <section class="games">
+
+  <!-- AVIATOR ART -->
+
+  <article class="game-card" onclick="openGame('aviator')">
+
+   <div class="art aviator">
+
+    <svg viewBox="0 0 400 220" role="img" aria-label="Original red airplane emblem artwork">
+
+     <circle cx="200" cy="103" r="77" fill="#111725" stroke="#c53c4b" stroke-width="5"/>
+
+     <circle cx="200" cy="103" r="66" fill="none" stroke="#e6bd72" stroke-width="1.5" opacity=".7"/>
+
+     <path d="M90 165 Q200 125 310 165" fill="none" stroke="#c63b4a" stroke-width="2" opacity=".7"/>
+
+     <g transform="translate(200 100) rotate(-18)">
+
+      <path d="M-75 4 L-12 -5 L5 -38 L18 -40 L15 -5 L68 -12 L82 -5 L82 3 L17 12 L11 37 L0 40 L-12 14 L-75 12Z" fill="#df3d4d" stroke="#ff9aa2" stroke-width="2"/>
+
+      <path d="M-25 3 L40 -3 L65 -5" stroke="#ffbbc0" stroke-width="2" fill="none"/>
+
+     </g>
+
+     <text x="200" y="196" text-anchor="middle" fill="#f1d28c" font-size="13" font-weight="bold" letter-spacing="5">FLIGHT</text>
+
+    </svg>
+
+    <div class="art-name">AVIATOR</div>
+
+   </div>
+
+   <div class="game-info">
+
+    <h3>Aviator</h3>
+
+    <p>Crash-style flight game · Practice mode</p>
+
+    <button class="play-btn">PLAY GAME</button>
+
+   </div>
+
+  </article>
+
+  <!-- DRAGON TIGER ART -->
+
+  <article class="game-card" onclick="openGame('dragon')">
+
+   <div class="art dragon">
+
+    <svg viewBox="0 0 400 220" role="img" aria-label="Original blue tiger and red dragon artwork">
+
+     <circle cx="200" cy="105" r="85" fill="#101a2a" opacity=".55"/>
+
+     <path d="M25 130 Q35 38 120 45 Q160 50 169 105 Q130 155 45 165Z" fill="#2679bd" stroke="#7ec7ff" stroke-width="2"/>
+
+     <path d="M375 130 Q365 38 280 45 Q240 50 231 105 Q270 155 355 165Z" fill="#b7353e" stroke="#ff9b74" stroke-width="2"/>
+
+     <path d="M55 78 L78 112 L102 70 L124 115 L145 88" fill="none" stroke="#071b35" stroke-width="9"/>
+
+     <path d="M345 78 L322 112 L298 70 L276 115 L255 88" fill="none" stroke="#55151e" stroke-width="9"/>
+
+     <path d="M95 125 Q125 100 151 130 L136 151 L105 150Z" fill="#c9eaff"/>
+
+     <path d="M305 125 Q275 100 249 130 L264 151 L295 150Z" fill="#ffd0aa"/>
+
+     <circle cx="124" cy="112" r="5" fill="#f7df8c"/>
+
+     <circle cx="276" cy="112" r="5" fill="#f7df8c"/>
+
+     <path d="M165 80 L200 55 L235 80 L218 115 L182 115Z" fill="#e7bd66" stroke="#fff0bd" stroke-width="2"/>
+
+     <text x="200" y="99" fill="#172033" text-anchor="middle" font-size="17" font-weight="bold">VS</text>
+
+     <text x="95" y="190" fill="#a8dcff" font-size="12" font-weight="bold" text-anchor="middle">TIGER</text>
+
+     <text x="305" y="190" fill="#ffb0a4" font-size="12" font-weight="bold" text-anchor="middle">DRAGON</text>
+
+    </svg>
+
+    <div class="art-name">DRAGON TIGER</div>
+
+   </div>
+
+   <div class="game-info">
+
+    <h3>Dragon Tiger</h3>
+
+    <p>Classic face-off card game · Practice mode</p>
+
+    <button class="play-btn">PLAY GAME</button>
+
+   </div>
+
+  </article>
+
+  <!-- ANDAR BAHAR ART -->
+
+  <article class="game-card" onclick="openGame('andar')">
+
+   <div class="art andar">
+
+    <svg viewBox="0 0 400 220" role="img" aria-label="Original cards and casino chips artwork">
+
+     <ellipse cx="200" cy="115" rx="150" ry="82" fill="#103b2c" stroke="#c39a4c" stroke-width="5"/>
+
+     <ellipse cx="200" cy="115" rx="137" ry="69" fill="none" stroke="#e7c878" stroke-width="1.5"/>
+
+     <g transform="translate(145 102) rotate(-15)">
+
+      <rect x="-38" y="-53" width="76" height="105" rx="7" fill="#f5eee0" stroke="#d7c8a8" stroke-width="2"/>
+
+      <text x="-25" y="-25" font-size="18" fill="#c32d40">A</text>
+
+      <text x="0" y="15" font-size="38" text-anchor="middle" fill="#c32d40">♥</text>
+
+     </g>
+
+     <g transform="translate(222 102) rotate(12)">
+
+      <rect x="-38" y="-53" width="76" height="105" rx="7" fill="#f5eee0" stroke="#d7c8a8" stroke-width="2"/>
+
+      <text x="-25" y="-25" font-size="18" fill="#172033">K</text>
+
+      <text x="0" y="15" font-size="38" text-anchor="middle" fill="#172033">♠</text>
+
+     </g>
+
+     <circle cx="76" cy="157" r="23" fill="#bd333b" stroke="#f0d18a" stroke-width="4"/>
+
+     <circle cx="76" cy="157" r="14" fill="none" stroke="#f0d18a" stroke-dasharray="4 4" stroke-width="3"/>
+
+     <circle cx="325" cy="155" r="23" fill="#2859a2" stroke="#f0d18a" stroke-width="4"/>
+
+     <circle cx="325" cy="155" r="14" fill="none" stroke="#f0d18a" stroke-dasharray="4 4" stroke-width="3"/>
+
+    </svg>
+
+    <div class="art-name">ANDAR BAHAR</div>
+
+   </div>
+
+   <div class="game-info">
+
+    <h3>Andar Bahar</h3>
+
+    <p>Indian card-table game · Practice mode</p>
+
+    <button class="play-btn">PLAY GAME</button>
+
+   </div>
+
+  </article>
+
+ </section>
+
+ <div class="notice">
+
+  <strong>Practice mode only:</strong> All balances, rounds, card draws and outcomes on this page are simulated. Practice credits have no cash value and cannot be deposited, withdrawn or exchanged for money. No live dealer, real casino or external betting service is connected.
+
+ </div>
+
+</main>
+
+<footer>
+
+ <div class="logo">SILVER <span>BHAI</span></div>
+
+ <p>Virtual practice games · © 2026 Silver Bhai</p>
+
+</footer>
+
+<div class="modal" id="modal">
+
+ <div class="window">
+
+  <div class="game-header">
+
+   <h2 id="gameTitle">Game</h2>
+
+   <button class="close" onclick="closeGame()">✕ Close</button>
+
+  </div>
+
+  <div class="game-content" id="gameContent"></div>
+
+ </div>
+
+</div>
+
+<script>
+
+"use strict";
+
+let balance=10000;
+
+let selected="";
+
+let flying=false;
+
+let flightTimer=null;
+
+let flightStart=0;
+
+let currentBet=0;
+
+let multiplier=1;
+
+let crashAt=2;
+
+let activeGame="";
+
+const el=id=>document.getElementById(id);
+
+const fmt=n=>Math.floor(n).toLocaleString("en-IN");
+
+function updateBalance(){el("balance").textContent=fmt(balance);}
+
+function openGame(game){
+
+ clearInterval(flightTimer);
+
+ flying=false;
+
+ activeGame=game;
+
+ selected="";
+
+ el("modal").classList.add("open");
+
+ if(game==="aviator"){el("gameTitle").textContent="✈ AVIATOR";aviatorScreen();}
+
+ if(game==="dragon"){el("gameTitle").textContent="🐉 DRAGON TIGER";dragonScreen();}
+
+ if(game==="andar"){el("gameTitle").textContent="♠ ANDAR BAHAR";andarScreen();}
+
+}
+
+function closeGame(){
+
+ clearInterval(flightTimer);
+
+ flying=false;
+
+ el("modal").classList.remove("open");
+
+ activeGame="";
+
+}
+
+function setResult(message){
+
+ const box=el("result");
+
+ if(box)box.textContent=message;
+
+}
+
+function getBet(){
+
+ const field=el("betAmount");
+
+ const amount=Number(field?.value);
+
+ if(!Number.isFinite(amount)||amount<10){
+
+  setResult("Enter at least 10 practice credits.");
+
+  return null;
+
+ }
+
+ if(amount>balance){
+
+  setResult("You don't have enough practice credits.");
+
+  return null;
+
+ }
+
+ return Math.floor(amount);
+
+}
+
+function aviatorScreen(){
+
+ el("gameContent").innerHTML=`
+
+ <div class="stage">
+
+  <div class="stage-label">SILVER BHAI FLIGHT SIMULATOR</div>
+
+  <div class="plane" id="plane">✈️</div>
+
+  <div class="multiplier" id="multiplier">1.00x</div>
+
+  <div id="flightStatus">READY FOR TAKE-OFF</div>
+
+ </div>
+
+ <div class="controls">
+
+  <div class="control-panel">
+
+   <label>Practice credits</label>
+
+   <input id="betAmount" type="number" min="10" value="100">
+
+   <button class="action" id="startFlight" onclick="startFlight()">START FLIGHT</button>
+
+   <button class="action green" id="cashOut" onclick="cashOut()" disabled>CASH OUT</button>
+
+  </div>
+
+  <div class="control-panel">
+
+   <label>Recent simulated rounds</label>
+
+   <div class="history" id="history"><span>READY</span></div>
+
+   <p class="note">Watch the multiplier rise during the flight. Cash out before the simulated crash to receive a practice payout.</p>
+
+  </div>
+
+ </div>
+
+ <div class="result" id="result">Enter a practice amount and start your flight.</div>
+
+ <p class="note">This is a simulated crash game. Results are generated locally for practice and are not live casino results.</p>`;
+
+}
+
+function startFlight(){
+
+ if(flying)return;
+
+ const amount=getBet();
+
+ if(amount===null)return;
+
+ currentBet=amount;
+
+ balance-=amount;
+
+ updateBalance();
+
+ flying=true;
+
+ multiplier=1;
+
+ crashAt=1.15+Math.random()*5.85;
+
+ flightStart=Date.now();
+
+ el("startFlight").disabled=true;
+
+ el("cashOut").disabled=false;
+
+ el("flightStatus").textContent="FLIGHT IN PROGRESS";
+
+ setResult("Flight started. Cash out whenever you choose.");
+
+ clearInterval(flightTimer);
+
+ flightTimer=setInterval(()=>{
+
+  const seconds=(Date.now()-flightStart)/1000;
+
+  multiplier=Math.pow(1.14,seconds);
+
+  if(el("multiplier"))el("multiplier").textContent=multiplier.toFixed(2)+"x";
+
+  if(el("plane"))el("plane").style.transform=
+
+   `translate(${Math.min(seconds*18,190)}px,${-Math.min(seconds*11,90)}px)`;
+
+  if(multiplier>=crashAt)finishCrash();
+
+ },80);
+
+}
+
+function cashOut(){
+
+ if(!flying)return;
+
+ const payout=Math.floor(currentBet*multiplier);
+
+ balance+=payout;
+
+ updateBalance();
+
+ flying=false;
+
+ clearInterval(flightTimer);
+
+ el("cashOut").disabled=true;
+
+ el("startFlight").disabled=false;
+
+ el("flightStatus").textContent="CASHED OUT";
+
+ setResult("Practice payout: "+fmt(payout)+" SB · Multiplier: "+multiplier.toFixed(2)+"x");
+
+ addHistory(multiplier.toFixed(2)+"x");
+
+}
+
+function finishCrash(){
+
+ if(!flying)return;
+
+ flying=false;
+
+ clearInterval(flightTimer);
+
+ el("cashOut").disabled=true;
+
+ el("startFlight").disabled=false;
+
+ el("flightStatus").textContent="FLIGHT ENDED";
+
+ setResult("Simulated crash at "+multiplier.toFixed(2)+"x. Practice stake: "+fmt(currentBet)+" SB.");
+
+ addHistory(multiplier.toFixed(2)+"x");
+
+ el("plane").style.transform="translate(160px,-100px) rotate(-25deg)";
+
+}
+
+function addHistory(value){
+
+ const history=el("history");
+
+ if(!history)return;
+
+ const item=document.createElement("span");
+
+ item.textContent=value;
+
+ history.prepend(item);
+
+ while(history.children.length>7)history.lastChild.remove();
+
+}
+
+function dragonScreen(){
+
+ el("gameContent").innerHTML=`
+
+ <div class="stage">
+
+  <div class="stage-label">DRAGON VS TIGER</div>
+
+  <div class="cards">
+
+   <div><div class="card-label">DRAGON</div><div class="playing-card" id="dragonCard">?</div></div>
+
+   <div><div class="card-label">TIGER</div><div class="playing-card" id="tigerCard">?</div></div>
+
+  </div>
+
+  <div id="dragonStatus">Choose your side below</div>
+
+ </div>
+
+ <div class="choice-row">
+
+  <button class="choice" id="dragonChoice" onclick="choose('dragon')">🐉 DRAGON</button>
+
+  <button class="choice" id="tigerChoice" onclick="choose('tiger')">🐅 TIGER</button>
+
+  <button class="choice" id="tieChoice" onclick="choose('tie')">TIE</button>
+
+ </div>
+
+ <div class="controls">
+
+  <div class="control-panel">
+
+   <label>Practice credits</label>
+
+   <input id="betAmount" type="number" min="10" value="100">
+
+   <button class="action" onclick="playDragon()">DEAL CARDS</button>
+
+  </div>
+
+  <div class="control-panel">
+
+   <label>How to play</label>
+
+   <p class="note">One card is dealt to each side. The higher rank wins. Ace is low and King is high. Equal ranks produce a tie.</p>
+
+   <p class="note">Practice payout: 2x for a winning side and 8x for a tie selection.</p>
+
+  </div>
+
+ </div>
+
+ <div class="result" id="result">Select Dragon, Tiger or Tie.</div>
+
+ <p class="note">Cards and outcomes are simulated for practice.</p>`;
+
+}
+
+function choose(side){
+
+ selected=side;
+
+ ["dragon","tiger","tie","andar","bahar"].forEach(name=>{
+
+  const button=el(name+"Choice");
+
+  if(button)button.classList.toggle("selected",name===side);
+
+ });
+
+ setResult("Selected: "+side.toUpperCase());
+
+}
+
+function drawCard(){
+
+ return Math.floor(Math.random()*13)+1;
+
+}
+
+function cardName(n){
+
+ return ({1:"A",11:"J",12:"Q",13:"K"})[n]||String(n);
+
+}
+
+function showCard(id,value){
+
+ const card=el(id);
+
+ card.textContent=cardName(value);
+
+ card.classList.toggle("red",[1,3,5,7,9,11,13].includes(value));
+
+}
+
+function playDragon(){
+
+ if(!selected||!["dragon","tiger","tie"].includes(selected)){
+
+  setResult("Choose Dragon, Tiger or Tie first.");return;
+
+ }
+
+ const amount=getBet();
+
+ if(amount===null)return;
+
+ balance-=amount;
+
+ const dragon=drawCard(),tiger=drawCard();
+
+ showCard("dragonCard",dragon);
+
+ showCard("tigerCard",tiger);
+
+ const winner=dragon>tiger?"dragon":tiger>dragon?"tiger":"tie";
+
+ const payout=selected===winner?amount*(winner==="tie"?8:2):0;
+
+ balance+=payout;
+
+ updateBalance();
+
+ el("dragonStatus").textContent="ROUND RESULT: "+winner.toUpperCase();
+
+ setResult(payout?"You selected correctly. Simulated practice payout: "+fmt(payout)+" SB.":"Result: "+winner.toUpperCase()+". Your practice stake was used.");
+
+}
+
+function andarScreen(){
+
+ el("gameContent").innerHTML=`
+
+ <div class="stage">
+
+  <div class="table-felt">
+
+   <div class="stage-label">THE JOKER CARD</div>
+
+   <div class="cards"><div class="playing-card" id="jokerCard">?</div></div>
+
+   <div class="stage-label" id="andarStatus">CHOOSE ANDAR OR BAHAR</div>
+
+   <div class="cards" id="andarCards"></div>
+
+  </div>
+
+ </div>
+
+ <div class="choice-row">
+
+  <button class="choice" id="andarChoice" onclick="choose('andar')">ANDAR</button>
+
+  <button class="choice" id="baharChoice" onclick="choose('bahar')">BAHAR</button>
+
+ </div>
+
+ <div class="controls">
+
+  <div class="control-panel">
+
+   <label>Practice credits</label>
+
+   <input id="betAmount" type="number" min="10" value="100">
+
+   <button class="action" onclick="playAndar()">DEAL CARDS</button>
+
+  </div>
+
+  <div class="control-panel">
+
+   <label>How to play</label>
+
+   <p class="note">A joker card is revealed. Cards are dealt alternately to Andar and Bahar. The first side to receive a card with the same rank as the joker wins.</p>
+
+   <p class="note">This simplified practice version pays 2x for a correct selection.</p>
+
+  </div>
+
+ </div>
+
+ <div class="result" id="result">Select Andar or Bahar to begin.</div>
+
+ <p class="note">Card draws are simulated. No live dealer is connected.</p>`;
+
+}
+
+function playAndar(){
+
+ if(!["andar","bahar"].includes(selected)){
+
+  setResult("Choose Andar or Bahar first.");return;
+
+ }
+
+ const amount=getBet();
+
+ if(amount===null)return;
+
+ balance-=amount;
+
+ const joker=drawCard();
+
+ showCard("jokerCard",joker);
+
+ const area=el("andarCards");
+
+ area.innerHTML="";
+
+ let winner=null;
+
+ let count=0;
+
+ while(count<26){
+
+  count++;
+
+  const side=count%2===1?"andar":"bahar";
+
+  const value=drawCard();
+
+  const card=document.createElement("div");
+
+  card.className="playing-card";
+
+  card.style.width="52px";
+
+  card.style.height="76px";
+
+  card.style.fontSize="25px";
+
+  card.textContent=cardName(value);
+
+  if([1,3,5,7,9,11,13].includes(value))card.classList.add("red");
+
+  area.appendChild(card);
+
+  if(value===joker){winner=side;break;}
+
+ }
+
+ if(!winner)winner="bahar";
+
+ const payout=winner===selected?amount*2:0;
+
+ balance+=payout;
+
+ updateBalance();
+
+ el("andarStatus").textContent=winner.toUpperCase()+" WINS";
+
+ setResult(payout?"Correct selection! Simulated practice payout: "+fmt(payout)+" SB.":"The matching card appeared on "+winner.toUpperCase()+". Your practice stake was used.");
+
+}
+
+el("modal").addEventListener("click",event=>{
+
+ if(event.target===el("modal"))closeGame();
+
+});
+
+document.addEventListener("keydown",event=>{
+
+ if(event.key==="Escape"&&el("modal").classList.contains("open"))closeGame();
+
+});
+
+updateBalance();
+
+</script>
+
+</body>
+
 </html>
